@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+/logs/
+/server/logs/
+/client/logs/
+*.log
+.DS_Store
+.mongodb/
+test-results/
+playwright-report/

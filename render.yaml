@@ -1,0 +1,32 @@
+services:
+  - type: web
+    runtime: node
+    name: cronlens
+    plan: starter
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JOB_HEADER_SECRET
+        generateValue: true
+      - key: ALLOW_PRIVATE_TARGETS
+        value: 'false'
+      - key: LOG_RETENTION_DAYS
+        value: '14'
+      - key: TRUST_PROXY_HOPS
+        value: '1'
